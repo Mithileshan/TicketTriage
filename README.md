@@ -62,3 +62,14 @@ Python, Hugging Face Transformers, PyTorch, scikit-learn, and Flask.
 2. Train and evaluate the logistic regression baseline.
 3. Fine-tune the transformer and compare both approaches on held-out data.
 4. Expose the selected model through Flask and measure inference latency.
+
+## Phase 1 planning
+
+The architecture and execution plan are documented. TicketTriage implementation awaits DocuMind's verified completion checkpoint.
+
+- [Architecture and planned repository structure](docs/ARCHITECTURE.md)
+- [Project backlog](docs/PROJECT_BACKLOG.md)
+- [Agent assignments](docs/AGENT_ASSIGNMENTS.md)
+- [Roadmap](docs/DEVELOPMENT_ROADMAP.md)
+- [Acceptance criteria](docs/ACCEPTANCE_CRITERIA.md)
+- [Progress tracker](docs/PROGRESS_TRACKER.md)
