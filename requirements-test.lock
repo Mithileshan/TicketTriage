@@ -1,0 +1,6 @@
+# Additional packages to run the regression suite on CPython 3.10.
+exceptiongroup==1.3.2
+iniconfig==2.3.1
+pluggy==1.7.0
+pytest==8.3.5
+tomli==2.5.0

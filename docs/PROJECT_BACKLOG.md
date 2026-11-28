@@ -192,9 +192,9 @@ Story **TT-05.S1** delivers the epic outcome. Priority P2. Upstream dependency i
 - Affected files. pyproject.toml, .env.example, Dockerfile, .github/workflows/.
 - Acceptance. Clean environment and container smoke test pass.
 - Required tests. Run CI suite and Docker startup prediction.
-- Completion evidence. Pending implementation and review.
+- Completion evidence. 22 tests passed; Waitress and isolated MiniLM bundle served real localhost requests. Linux lock resolution and synthetic fixture checks passed. Hosted Docker smoke pending. [Deployment evidence](DEPLOYMENT.md#ci-coverage-and-evidence).
 - GitHub checkpoint. Planned TT-05 verified commit.
-- Current status. BACKLOG.
+- Current status. IN_REVIEW. Native verification complete; hosted acceptance pending.
 - Subtask **TT-05.01.a** implements the deliverable.
 - Subtask **TT-05.01.b** runs tests, records evidence, and requests review.
 
@@ -208,10 +208,8 @@ Story **TT-05.S1** delivers the epic outcome. Priority P2. Upstream dependency i
 - Affected files. README.md, docs/.
 - Acceptance. Public instructions reproduce the demo.
 - Required tests. Repeat documented setup and prediction.
-- Completion evidence. Pending implementation and review.
+- Completion evidence. Deployment instructions, scope, expected serving file list, and evidence reviewed. Hosted Docker link pending. [Deployment evidence](DEPLOYMENT.md#ci-coverage-and-evidence).
 - GitHub checkpoint. Planned TT-05 verified commit.
-- Current status. BACKLOG.
+- Current status. IN_REVIEW. Native verification complete; hosted acceptance pending.
 - Subtask **TT-05.02.a** implements the deliverable.
 - Subtask **TT-05.02.b** runs tests, records evidence, and requests review.
-
-Implementation is planned and runtime verification is pending.

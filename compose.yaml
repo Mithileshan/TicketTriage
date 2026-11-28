@@ -1,0 +1,23 @@
+services:
+  tickettriage:
+    image: tickettriage:local
+    build:
+      context: .
+      target: runtime
+    platform: linux/amd64
+    ports:
+      - "127.0.0.1:${TICKETTRIAGE_PORT:-5000}:5000"
+    volumes:
+      - type: bind
+        source: ${TICKETTRIAGE_BUNDLE_DIR:-./.runtime/deploy-bundle}
+        target: /bundle
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

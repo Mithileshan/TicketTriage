@@ -1,0 +1,59 @@
+name: TicketTriage CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Run regression suite in the locked image
+        run: docker build --target test .
+      - name: Build production image
+        run: docker compose build
+      - name: Create isolated synthetic model bundle
+        run: |
+          fixture="$RUNNER_TEMP/tickettriage-smoke"
+          mkdir -p "$fixture"
+          docker run --rm -i --user "$(id -u):$(id -g)" --entrypoint python \
+            --mount "type=bind,src=$fixture,dst=/fixture" tickettriage:local \
+            - /fixture < tests/create_smoke_bundle.py
+          echo "TICKETTRIAGE_BUNDLE_DIR=$fixture" >> "$GITHUB_ENV"
+      - name: Verify readiness and prediction over HTTP
+        run: |
+          docker compose up -d --wait --wait-timeout 60
+          python3 - <<'PY'
+          import json
+          from urllib.request import Request, urlopen
+
+          base = "http://127.0.0.1:5000"
+          with urlopen(base + "/healthz", timeout=5) as response:
+              assert json.load(response) == {"status": "ok"}
+          with urlopen(base + "/readyz", timeout=5) as response:
+              assert json.load(response) == {"status": "ready", "model_version": "baseline"}
+          request = Request(
+              base + "/v1/predict/batch",
+              data=b'{"tickets":[{"text":"invoice payment"},{"text":"password reset"}]}',
+              headers={"Content-Type": "application/json"},
+          )
+          with urlopen(request, timeout=5) as response:
+              assert response.headers["X-Request-ID"]
+              predictions = json.load(response)["predictions"]
+          assert [item["category"]["label"] for item in predictions] == ["billing", "support"]
+          assert all(item["urgency"] is None for item in predictions)
+          PY
+      - name: Print container diagnostics
+        if: failure()
+        run: docker compose logs
+      - name: Stop test service
+        if: always()
+        run: docker compose down

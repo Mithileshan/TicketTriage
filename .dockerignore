@@ -1,0 +1,9 @@
+**
+!pyproject.toml
+!requirements-runtime.lock
+!requirements-test.lock
+!src/
+!src/tickettriage/
+!src/tickettriage/*.py
+!tests/
+!tests/*.py

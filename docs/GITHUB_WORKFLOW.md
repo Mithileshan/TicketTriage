@@ -10,6 +10,6 @@ Before committing, verify GitHub authentication, repo origin, existing policies 
 | Each epic | Regression results, code review, acceptance evidence, and updated trackers |
 | Release preparation | Reproduced deployment smoke test and published documentation |
 
-Proposed future CI will run lightweight tests and build checks from the dependency configuration; model training and corpus-based evaluation are separately reproducible jobs.
+The CI workflow installs the locked dependencies, runs the tests in a clean Linux image, and exercises production Compose readiness and prediction with a synthetic baseline fixture. Training and corpus-based evaluation run independently from CI.
 
 The described functionality is planned. Runtime verification is pending.
