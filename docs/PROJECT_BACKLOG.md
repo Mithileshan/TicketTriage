@@ -120,9 +120,9 @@ Story **TT-03.S1** delivers the epic outcome. Priority P1. Upstream dependency i
 - Affected files. src/tickettriage/api.py, tests/.
 - Acceptance. Valid predictions and client failures match API contracts.
 - Required tests. Run Flask contract tests.
-- Completion evidence. Pending implementation and review.
+- Completion evidence. Verified order, validation, and response shape through integration and real-bundle HTTP smoke tests. [API evidence](API_CONTRACTS.md#verified-local-service).
 - GitHub checkpoint. Planned TT-03 verified commit.
-- Current status. BACKLOG.
+- Current status. DONE. Verified evidence available.
 - Subtask **TT-03.01.a** implements the deliverable.
 - Subtask **TT-03.01.b** runs tests, records evidence, and requests review.
 
@@ -136,9 +136,9 @@ Story **TT-03.S1** delivers the epic outcome. Priority P1. Upstream dependency i
 - Affected files. src/tickettriage/api.py, src/tickettriage/inference.py, tests/.
 - Acceptance. Health and readiness differ, and logs omit raw tickets.
 - Required tests. Test unavailable and corrupt bundle cases.
-- Completion evidence. Pending implementation and review.
+- Completion evidence. Verified one model load, healthy process with missing/corrupt bundle, readiness, and sanitized correlated application logs. [API evidence](API_CONTRACTS.md#verified-local-service).
 - GitHub checkpoint. Planned TT-03 verified commit.
-- Current status. BACKLOG.
+- Current status. DONE. Verified evidence available.
 - Subtask **TT-03.02.a** implements the deliverable.
 - Subtask **TT-03.02.b** runs tests, records evidence, and requests review.
 
@@ -156,9 +156,9 @@ Story **TT-04.S1** delivers the epic outcome. Priority P1. Upstream dependency i
 - Affected files. src/tickettriage/evaluate.py, tests/.
 - Acceptance. Results include class support and same-split comparison.
 - Required tests. Check duplicates and recompute metrics.
-- Completion evidence. Pending implementation and review.
+- Completion evidence. Audited exact split membership and recomputed per-class and aggregate metrics from the frozen confusion matrices for all candidates. [Audit evidence](MODEL_EVALUATION.md#service-and-integrity-verification).
 - GitHub checkpoint. Planned TT-04 verified commit.
-- Current status. BACKLOG.
+- Current status. DONE. Verified evidence available.
 - Subtask **TT-04.01.a** implements the deliverable.
 - Subtask **TT-04.01.b** runs tests, records evidence, and requests review.
 
@@ -172,9 +172,9 @@ Story **TT-04.S1** delivers the epic outcome. Priority P1. Upstream dependency i
 - Affected files. src/tickettriage/evaluate.py, tests/.
 - Acceptance. Measured performance and full regression evidence are available.
 - Required tests. Run tests and repeated latency measurements.
-- Completion evidence. Pending implementation and review.
+- Completion evidence. 22 tests passed. Real-bundle localhost warmed latency was measured in two 32-request series. [Audit evidence](MODEL_EVALUATION.md#service-and-integrity-verification).
 - GitHub checkpoint. Planned TT-04 verified commit.
-- Current status. BACKLOG.
+- Current status. DONE. Verified evidence available.
 - Subtask **TT-04.02.a** implements the deliverable.
 - Subtask **TT-04.02.b** runs tests, records evidence, and requests review.
 

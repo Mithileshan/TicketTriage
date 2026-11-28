@@ -78,6 +78,8 @@ The architecture and execution plan are documented. TicketTriage implementation 
 
 TicketTriage trains a local TF-IDF logistic model and fine-tunes a multilingual MiniLM classifier on a leakage-reduced split of a licensed IT support dataset. MiniLM was selected on validation. On the untouched 657-ticket publisher test set it achieved **70.62% accuracy** and **0.5778 macro F1** across the seven source labels, compared with **60.27% accuracy** and **0.4189 macro F1** for the unweighted TF-IDF baseline.
 
-The trained classifier supports six categories. The EOL category has no independent training examples after template overlap removal. The source has no urgency labels, so predictions return null for urgency. Confidence scores are uncalibrated. The local CLI and evaluation workflow are available. The Flask service and deployment workflow are planned.
+The trained classifier supports six categories. The EOL category has no independent training examples after template overlap removal. The source has no urgency labels, so predictions return null for urgency. Confidence scores are uncalibrated. The local CLI, Flask service, and evaluation audit are verified. Deployment packaging is planned.
 
 See [model evaluation and reproduction](docs/MODEL_EVALUATION.md) for dataset attribution, model selection, per-class outcomes, confusion matrix, and latency.
+
+Run the Flask service with `python -m tickettriage.api --runtime .runtime` after preparing the verified bundle. See [the API contract](docs/API_CONTRACTS.md#verified-local-service) for requests and readiness instructions.

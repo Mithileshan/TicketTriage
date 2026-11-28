@@ -102,3 +102,23 @@ The benchmark's major failure cases include unsupported EOL tickets and overlap 
 - Walk through tokenization, masked pooling, final-block gradients, softmax confidence, and local safetensors reloading.
 - Compare class weighting with oversampling. Select by macro F1 so each trained class has equal influence, and report the accuracy and latency costs separately.
 - Discuss when to prefer the lexical model for CPU latency, and how more independent validation data could support a calibration decision.
+
+## Service and integrity verification
+
+The results above come from the original held-out scoring run. The subsequent audit reloaded the pinned CSVs, checked source hashes and frozen membership, verified the model and selection receipts, and recomputed accuracy, macro precision and recall, macro and weighted F1, and each per-class result from the saved confusion matrices. All three models passed. Split verification retained all 657 held-out records, and the template overlap check excluded the same 129 published training rows. The audit did not run additional model predictions on the test set.
+
+```powershell
+./.venv/Scripts/python.exe -m tickettriage.evaluate audit
+./.venv/Scripts/python.exe -m pytest -q
+```
+
+The full regression suite passed all 22 cases, including HTTP validation, readiness for missing or corrupt artifacts, ordered batch predictions, sanitized errors and logs, and detection of drift in stored metrics.
+
+A localhost smoke test used the actual frozen MiniLM bundle over HTTP through the Flask app. It confirmed health, readiness, individual predictions, confidence bounds, null urgency, and the same ordered category labels across individual and batched requests. Transport latency was measured over two series of 32 sequential single-ticket requests, with five warmup requests in each series. Three short synthetic tickets were cycled on an Intel Core i5-12450H. Each sample includes payload encoding, localhost HTTP, Flask validation, model inference, and response parsing.
+
+| Round | p50 ms | p95 ms |
+|---|---:|---:|
+| 1 | 30.98 | 32.37 |
+| 2 | 30.58 | 32.43 |
+
+The timing describes the local sequential smoke workload. Per-model predictor-only timings appear above. For service debugging, check readiness before routing traffic, then correlate an individual failure with its response request ID.

@@ -2,15 +2,15 @@
 
 | Item | Current state |
 |---|---|
-| Active epic/task | TT-01 and TT-02 verified locally; pending A0 review |
-| Assigned agent | A2, A3 and A6 for modeling and evaluation; A0 for epic review |
-| Completed tasks | TT-01.01 audit and TT-01.02 grouped baseline accepted |
-| Remaining | TT-01/TT-02 review, then TT-03 through TT-05 |
-| Blockers | Urgency labels unavailable; no independent EOL training examples |
-| Tests passed / failed | 8 passed; source-backed inference, checkpoint reload, and post-test freeze guard passed |
-| Acceptance evidence | [Verified source audit](DATA_CONTRACTS.md#verified-dataset-audit) and [baseline results](DATA_CONTRACTS.md#verified-baseline-handoff). [Model comparison and frozen held-out evaluation](MODEL_EVALUATION.md). TT-01/TT-02 acceptance pending. |
-| Latest verified GitHub checkpoint | Phase 1 planning commit `021d25f95cfb372c69286b1e072322edc51d2478` |
-| Actual implementation | Category-only TF-IDF and MiniLM, frozen benchmark, and local CLI verified |
-| Next task | TT-03.01 Add Flask prediction routes after A0 accepts TT-01 and TT-02 |
+| Active epic/task | TT-03 and TT-04 verified locally, pending A0 review |
+| Assigned agent | A4 for integration and A6 for evaluation, A0 for epic review |
+| Completed tasks | TT-01 and TT-02 accepted and pushed |
+| Remaining | TT-03 and TT-04 review, then TT-05 deployment preparation |
+| Blockers | Urgency labels unavailable. The EOL class has no independent training examples. |
+| Tests passed / failed | 22 passed. Live MiniLM localhost smoke, repeat latency trials, and frozen evaluation audit passed. |
+| Acceptance evidence | [API and smoke test](API_CONTRACTS.md#verified-local-service) and [measured evaluation and audit](MODEL_EVALUATION.md#service-and-integrity-verification) |
+| Latest verified GitHub checkpoint | TT-01/02 model commit `c226a04a264f74d276541236bceba7a65f041589` |
+| Actual implementation | Category-only TF-IDF and MiniLM, frozen benchmark, local CLI, and Flask API verified |
+| Next task | TT-05.01 Package runtime and CI after A0 accepts TT-03 and TT-04 |
 
-After each accepted epic, add what was built, commands and results, known limitations, the next task, and the verified checkpoint. Include an interview note explaining actual code, data structures, trade-offs and alternatives, common failures, debugging steps, and questions about engineering choices.
+After each accepted epic, add what was built, commands and results, known limitations, the next task, and the verified checkpoint. Include an interview note on the implementation, trade-offs, failure modes, and debugging.

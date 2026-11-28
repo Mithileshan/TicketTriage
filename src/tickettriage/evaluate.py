@@ -5,6 +5,7 @@ import hashlib
 import json
 import platform
 import time
+from collections import Counter
 from pathlib import Path
 
 import joblib
@@ -18,6 +19,13 @@ from tickettriage.transformer import load_finetuned, probabilities
 
 SEED = 42
 CANDIDATE_ORDER = ("baseline", "balanced", "transformer")
+FROZEN_FILES = (
+    "comparison/splits.json",
+    "baseline/baseline.joblib",
+    "comparison/balanced.joblib",
+    "transformer/tuned.safetensors",
+    "transformer/manifest.json",
+)
 
 
 def checksum(path):
@@ -115,11 +123,7 @@ def run(stage, root):
         model = fit_baseline(splits.train, SEED, class_weight="balanced")
         joblib.dump(model, comparison / "balanced.joblib")
 
-    pinned_files = [
-        split_path, root / "baseline" / "baseline.joblib", comparison / "balanced.joblib",
-        root / "transformer" / "tuned.safetensors", root / "transformer" / "manifest.json",
-    ]
-    hashes = {path.relative_to(root).as_posix(): checksum(path) for path in pinned_files}
+    hashes = {name: checksum(root / name) for name in FROZEN_FILES}
     if stage != "select":
         selection = json.loads(selection_path.read_text(encoding="utf-8"))
         if hashes != selection["artifact_sha256"]:
@@ -159,12 +163,78 @@ def run(stage, root):
     }}
 
 
+def verify_confusion_metrics(metrics, expected_counts):
+    """Recompute classification metrics using stored test counts, without inference."""
+    labels = list(expected_counts)
+    matrix = np.asarray(metrics["confusion_matrix"])
+    if metrics["confusion_labels"] != labels or matrix.shape != (len(labels), len(labels)):
+        raise ValueError("Confusion matrix label order or dimensions do not match")
+    if matrix.dtype.kind not in "iu" or (matrix < 0).any():
+        raise ValueError("Confusion counts must be nonnegative integers")
+    observed = matrix.sum(axis=1)
+    if not np.array_equal(observed, list(expected_counts.values())):
+        raise ValueError("Confusion support differs from the official split")
+
+    correct = matrix.diagonal()
+    predicted = matrix.sum(axis=0)
+    precision = np.divide(correct, predicted, out=np.zeros(len(labels)), where=predicted > 0)
+    recall = np.divide(correct, observed, out=np.zeros(len(labels)), where=observed > 0)
+    totals = predicted + observed
+    f1 = np.divide(2 * correct, totals, out=np.zeros(len(labels)), where=totals > 0)
+    aggregates = {
+        "accuracy": correct.sum() / observed.sum(),
+        "macro_precision": precision.mean(),
+        "macro_recall": recall.mean(),
+        "macro_f1": f1.mean(),
+        "weighted_f1": np.average(f1, weights=observed),
+    }
+    for metric, expected in aggregates.items():
+        if not np.isclose(metrics[metric], expected, rtol=0, atol=1e-12):
+            raise ValueError(f"Stored {metric} does not match the confusion matrix")
+    for index, label in enumerate(labels):
+        actual = metrics["class_details"][label]
+        expected = (observed[index], precision[index], recall[index], f1[index])
+        measured = tuple(actual[name] for name in ("support", "precision", "recall", "f1-score"))
+        if not np.allclose(measured, expected, rtol=0, atol=1e-12):
+            raise ValueError(f"Stored class report differs from confusion counts for {label}")
+
+
+def audit_report(root):
+    """Verify the frozen held-out receipt, source split and saved metric arithmetic."""
+    comparison = root / "comparison"
+    selection_path = comparison / "selection.json"
+    selection = json.loads(selection_path.read_text(encoding="utf-8"))
+    report = json.loads((comparison / "test.json").read_text(encoding="utf-8"))
+    if report["selection_sha256"] != checksum(selection_path) or report["champion"] != selection["champion"]:
+        raise ValueError("Held-out receipt differs from frozen validation selection")
+    if {name: checksum(root / name) for name in FROZEN_FILES} != selection["artifact_sha256"]:
+        raise ValueError("Frozen model or split artifact changed after validation selection")
+
+    splits = load_splits(root / "source", SEED)
+    frozen_split = json.loads((comparison / "splits.json").read_text(encoding="utf-8"))
+    for partition in ("train", "validation", "test", "excluded"):
+        identifiers = [record.identifier for record in getattr(splits, partition)]
+        if frozen_split["partitions"][partition] != identifiers:
+            raise ValueError(f"Frozen {partition} membership differs from the audited split")
+    counts = Counter(record.category for record in splits.test)
+    expected = {label: counts[label] for label in CATEGORIES}
+    for name in CANDIDATE_ORDER:
+        verify_confusion_metrics(report["test"][name], expected)
+    return {
+        "frozen_models_checked": len(CANDIDATE_ORDER),
+        "held_out_rows": len(splits.test),
+        "excluded_training_rows": len(splits.excluded),
+        "source_labels": expected,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("select", "test"))
+    parser.add_argument("stage", choices=("select", "test", "audit"))
     parser.add_argument("--runtime", type=Path, default=Path(".runtime"))
     args = parser.parse_args()
-    print(json.dumps(run(args.stage, args.runtime), indent=2))
+    result = audit_report(args.runtime) if args.stage == "audit" else run(args.stage, args.runtime)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ pytest.importorskip("transformers")
 
 from transformers import BertConfig, BertModel
 
-from tickettriage.evaluate import evaluate, expected_calibration_error
+from tickettriage.evaluate import evaluate, expected_calibration_error, verify_confusion_metrics
 from tickettriage.transformer import TicketEncoder
 
 
@@ -50,3 +50,21 @@ def test_evaluation_accounts_for_unseen_label():
 def test_calibration_error_accounts_for_confidence_one():
     confidence = np.array([1.0, 0.5])
     assert expected_calibration_error(["a", "a"], ["a", "b"], confidence) == pytest.approx(0.25)
+
+
+def test_saved_metrics_recompute_and_reject_drift():
+    tickets = (
+        Ticket("1", "invoice", "billing"),
+        Ticket("2", "password", "support"),
+        Ticket("3", "shutdown", "unseen"),
+    )
+    metrics = evaluate(
+        tickets, ["billing", "support"],
+        lambda texts: np.array([[0.9, 0.1], [0.1, 0.9], [0.8, 0.2]]),
+        ("billing", "support", "unseen"),
+    )
+    official_counts = {"billing": 1, "support": 1, "unseen": 1}
+    verify_confusion_metrics(metrics, official_counts)
+    metrics["macro_f1"] = 1.0
+    with pytest.raises(ValueError, match="macro_f1"):
+        verify_confusion_metrics(metrics, official_counts)
