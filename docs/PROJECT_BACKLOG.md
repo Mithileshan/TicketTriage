@@ -194,7 +194,7 @@ Story **TT-05.S1** delivers the epic outcome. Priority P2. Upstream dependency i
 - Required tests. Run CI suite and Docker startup prediction.
 - Completion evidence. 22 tests passed; Waitress and isolated MiniLM bundle served real localhost requests. Linux lock resolution and synthetic fixture checks passed. Hosted Docker smoke pending. [Deployment evidence](DEPLOYMENT.md#ci-coverage-and-evidence).
 - GitHub checkpoint. Planned TT-05 verified commit.
-- Current status. IN_REVIEW. Native verification complete; hosted acceptance pending.
+- Current status. DONE. Native serving and hosted Docker smoke passed.
 - Subtask **TT-05.01.a** implements the deliverable.
 - Subtask **TT-05.01.b** runs tests, records evidence, and requests review.
 
@@ -210,6 +210,6 @@ Story **TT-05.S1** delivers the epic outcome. Priority P2. Upstream dependency i
 - Required tests. Repeat documented setup and prediction.
 - Completion evidence. Deployment instructions, scope, expected serving file list, and evidence reviewed. Hosted Docker link pending. [Deployment evidence](DEPLOYMENT.md#ci-coverage-and-evidence).
 - GitHub checkpoint. Planned TT-05 verified commit.
-- Current status. IN_REVIEW. Native verification complete; hosted acceptance pending.
+- Current status. DONE. Native serving and hosted Docker smoke passed.
 - Subtask **TT-05.02.a** implements the deliverable.
 - Subtask **TT-05.02.b** runs tests, records evidence, and requests review.

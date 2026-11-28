@@ -1,16 +1,13 @@
-# Progress tracker
+﻿# Progress tracker
 
-| Item | Current state |
+| Item | Verified state |
 |---|---|
-| Active epic/task | TT-05 production preparation. Native verification passed and hosted container smoke is pending. |
-| Assigned agent | A7 for deployment, A8 for documentation, and A0 for release verification |
-| Completed tasks | TT-01 through TT-04 accepted and pushed |
-| Remaining | Hosted container smoke and TT-05 acceptance |
-| Blockers | Urgency labels unavailable. The EOL class has no independent training examples. |
-| Tests passed / failed | 22 passed locally. Waitress localhost smoke, Linux wheel lock resolution, and synthetic fixture checks passed. |
-| Acceptance evidence | [API and benchmark](MODEL_EVALUATION.md#service-and-integrity-verification) and [deployment verification](DEPLOYMENT.md#ci-coverage-and-evidence) |
-| Latest verified GitHub checkpoint | TT-03/04 API commit `4e26f1a93dd7a4b59e6c33f65342b758c755d403` |
-| Actual implementation | Category benchmark, CLI, Flask API, Waitress service, and locked container configuration |
-| Next task | Verify the hosted container build and synthetic HTTP smoke before accepting TT-05 |
+| Project status | Phase 1 complete for portfolio use |
+| Model | Multilingual MiniLM selected on validation, then scored on the 657-ticket official test after freeze |
+| Quality | 70.62% accuracy, 0.5778 macro F1 and 0.6628 weighted F1 across seven source labels |
+| Runtime | CLI, Flask, and native Waitress verified on the real frozen model. Warm single HTTP p50 about 31 ms. |
+| CI and Docker | 22 tests, locked clean build, Compose readiness and HTTP prediction passed. Container smoke used a synthetic baseline bundle. |
+| Limitations | Six trainable categories. EOL lacks an independent training group. Urgency lacks verified labels and is null. Confidence is uncalibrated. |
+| Next project | AgentFlow, starting with its core workflow epic |
 
-After each accepted epic, add what was built, commands and results, known limitations, the next task, and the verified checkpoint. Include an interview note on the implementation, trade-offs, failure modes, and debugging.
+See the [evaluation](MODEL_EVALUATION.md), [deployment instructions](DEPLOYMENT.md), and [passing hosted workflow](https://github.com/Mithileshan/TicketTriage/actions/runs/46101045434).
