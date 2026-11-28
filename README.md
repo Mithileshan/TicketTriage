@@ -63,14 +63,12 @@ Python, Hugging Face Transformers, PyTorch, scikit-learn, and Flask.
 3. Fine-tune the transformer and compare both approaches on held-out data.
 4. Expose the selected model through Flask and measure inference latency.
 
-## Phase 1 planning
+## Project documentation
 
 The architecture and execution plan are documented. TicketTriage implementation began after DocuMind reached its verified completion checkpoint.
 
 - [Architecture and planned repository structure](docs/ARCHITECTURE.md)
 - [Project backlog](docs/PROJECT_BACKLOG.md)
-- [Agent assignments](docs/AGENT_ASSIGNMENTS.md)
-- [Roadmap](docs/DEVELOPMENT_ROADMAP.md)
 - [Acceptance criteria](docs/ACCEPTANCE_CRITERIA.md)
 - [Progress tracker](docs/PROGRESS_TRACKER.md)
 
@@ -85,3 +83,9 @@ See [model evaluation and reproduction](docs/MODEL_EVALUATION.md) for dataset at
 Run the Flask service with `python -m tickettriage.api --runtime .runtime` after preparing the verified bundle. See [the API contract](docs/API_CONTRACTS.md#verified-local-service) for requests and readiness instructions.
 
 See [deployment](docs/DEPLOYMENT.md) for the locked container, isolated model mount, and synthetic-fixture CI coverage.
+
+## Results
+
+The Flask API classified a synthetic shared-folder ticket as Fileservice and returned its confidence. Urgency is null because the training data does not provide verified urgency labels.
+
+![TicketTriage returning HTTP 200 and predicting Fileservice for a shared-folder request](docs/images/tickettriage-api-prediction.png)

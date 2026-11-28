@@ -213,3 +213,35 @@ Story **TT-05.S1** delivers the epic outcome. Priority P2. Upstream dependency i
 - Current status. DONE. Native serving and hosted Docker smoke passed.
 - Subtask **TT-05.02.a** implements the deliverable.
 - Subtask **TT-05.02.b** runs tests, records evidence, and requests review.
+
+## Development roles
+
+| Role | Workstream | Handoff |
+|---|---|---|
+| A0 Project Manager | Dependencies, backlog, and epic gates | Uses accepted tests and review to update trackers |
+| A1 System Architect | Label lineage, model bundle, API contracts | Hands interfaces to A2 and A4 |
+| A2 Core Implementation Engineer | Data audit, baseline, artifact bundle, CLI | Hands manifests and prediction interface to A3 and A4 |
+| A3 Advanced AI/ML Engineer | Fine-tuning, class imbalance, calibration | Hands reproducible reports to A6 |
+| A4 Backend and Integration Engineer | Flask validation, serving and error mapping | Hands API contracts and integration coverage to A6 |
+| A5 Frontend Engineer | No frontend required in the backlog | Available for API consumer walkthroughs |
+| A6 QA and Evaluation Engineer | Leakage, held-out metrics, regression tests | Reports results and acceptance evidence to A0 |
+| A7 DevOps Engineer | Local environment, GitHub Actions, Docker | Verifies build and deployment configuration |
+| A8 Reviewer and Documentation Engineer | Code review, documentation, interview notes | Reviews epic evidence before checkpoint |
+
+A0 assigns implementation work after dependencies are accepted. Each owner changes the paths listed in the backlog. Architecture changes go through A1 and A8 review before downstream tasks proceed.
+
+The described functionality is planned. Runtime verification is pending.
+
+## Milestone roadmap
+
+| Epic | Priority | Depends on | Deliverable | Estimated cumulative scope |
+|---|---|---|---|---|
+| TT-01 Core classification | P0 | DocuMind completion gate | Licensed data, reproducible category and supported urgency predictions, baseline and fine-tuned model, initial held-out evaluation | ~60% |
+| TT-02 Optimization | P1 | TT-01 | Validation-driven comparisons, imbalance and calibration experiments | ~75% |
+| TT-03 Inference API | P1 | TT-02 | Flask single and batch prediction, validation and readiness | ~85% |
+| TT-04 Evaluation and reliability | P1 | TT-03 | Leakage checks, regression coverage and report | ~95% |
+| TT-05 Production preparation | P2 | TT-04 | Docker, CI, developer workflow, dataset and model documentation | ~100% |
+
+Percentages describe estimated scope. Accepted tasks and reproducible verification determine actual completion.
+
+The described functionality is planned. Runtime verification is pending.
