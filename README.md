@@ -2,9 +2,9 @@
 
 ## Project status
 
-**Under Development — Phase 0: Project Planning and Repository Initialization**
+**Under Development — Phase 1: Classification and Model Evaluation**
 
-This repository contains the project plan. The architecture, features, and evaluation below describe future work.
+The local classification pipeline and held-out evaluation are verified. See the classification checkpoint below for implemented capabilities and measured results.
 
 ## Project overview
 
@@ -65,7 +65,7 @@ Python, Hugging Face Transformers, PyTorch, scikit-learn, and Flask.
 
 ## Phase 1 planning
 
-The architecture and execution plan are documented. TicketTriage implementation awaits DocuMind's verified completion checkpoint.
+The architecture and execution plan are documented. TicketTriage implementation began after DocuMind reached its verified completion checkpoint.
 
 - [Architecture and planned repository structure](docs/ARCHITECTURE.md)
 - [Project backlog](docs/PROJECT_BACKLOG.md)
@@ -73,3 +73,11 @@ The architecture and execution plan are documented. TicketTriage implementation 
 - [Roadmap](docs/DEVELOPMENT_ROADMAP.md)
 - [Acceptance criteria](docs/ACCEPTANCE_CRITERIA.md)
 - [Progress tracker](docs/PROGRESS_TRACKER.md)
+
+## Verified classification checkpoint
+
+TicketTriage trains a local TF-IDF logistic model and fine-tunes a multilingual MiniLM classifier on a leakage-reduced split of a licensed IT support dataset. MiniLM was selected on validation. On the untouched 657-ticket publisher test set it achieved **70.62% accuracy** and **0.5778 macro F1** across the seven source labels, compared with **60.27% accuracy** and **0.4189 macro F1** for the unweighted TF-IDF baseline.
+
+The trained classifier supports six categories. The EOL category has no independent training examples after template overlap removal. The source has no urgency labels, so predictions return null for urgency. Confidence scores are uncalibrated. The local CLI and evaluation workflow are available. The Flask service and deployment workflow are planned.
+
+See [model evaluation and reproduction](docs/MODEL_EVALUATION.md) for dataset attribution, model selection, per-class outcomes, confusion matrix, and latency.

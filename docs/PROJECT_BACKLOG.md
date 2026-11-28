@@ -1,6 +1,6 @@
 # Project backlog
 
-Project TicketTriage. Status lifecycle is BACKLOG → READY → IN_PROGRESS → IN_REVIEW → TESTING → DONE. Use BLOCKED when a dependency prevents work.
+Project TicketTriage. Status lifecycle is BACKLOG → READY → IN_PROGRESS → DONE → TESTING → DONE. Use BLOCKED when a dependency prevents work.
 
 ## TT-01 Core classification
 
@@ -16,9 +16,9 @@ Story **TT-01.S1** delivers the epic outcome. Priority P0. Upstream dependency i
 - Affected files. src/tickettriage/data.py, docs/DATA_CONTRACTS.md.
 - Acceptance. Approved source and category mapping are reproducible.
 - Required tests. Run schema checks and EDA.
-- Completion evidence. Pending implementation and review.
+- Completion evidence. Primary release checksums, schema, counts, and overlap are recorded in [the dataset audit](DATA_CONTRACTS.md#verified-dataset-audit).
 - GitHub checkpoint. Planned TT-01 verified commit.
-- Current status. BLOCKED pending DocuMind completion.
+- Current status. DONE. A0 independently verified and accepted the source checksums and audit.
 - Subtask **TT-01.01.a** implements the deliverable.
 - Subtask **TT-01.01.b** runs tests, records evidence, and requests review.
 
@@ -32,9 +32,9 @@ Story **TT-01.S1** delivers the epic outcome. Priority P0. Upstream dependency i
 - Affected files. src/tickettriage/data.py, src/tickettriage/train.py.
 - Acceptance. Splits isolate groups and trained artifacts reload.
 - Required tests. Test split isolation and baseline round-trip.
-- Completion evidence. Pending implementation and review.
+- Completion evidence. Four regression tests, deterministic rerun, and artifact reload passed. See the [baseline evidence](DATA_CONTRACTS.md#verified-baseline-handoff).
 - GitHub checkpoint. Planned TT-01 verified commit.
-- Current status. BACKLOG.
+- Current status. DONE. Baseline verified and accepted by A0 before transformer training.
 - Subtask **TT-01.02.a** implements the deliverable.
 - Subtask **TT-01.02.b** runs tests, records evidence, and requests review.
 
@@ -48,9 +48,9 @@ Story **TT-01.S1** delivers the epic outcome. Priority P0. Upstream dependency i
 - Affected files. src/tickettriage/train.py.
 - Acceptance. Training recipe produces a loadable model with the correct label order.
 - Required tests. Run tiny fine-tuning smoke test and recorded experiment.
-- Completion evidence. Pending implementation and review.
+- Completion evidence. One pinned MiniLM run selected epoch 3 and passed safetensors reload and probability comparison. [Evidence](MODEL_EVALUATION.md).
 - GitHub checkpoint. Planned TT-01 verified commit.
-- Current status. BACKLOG.
+- Current status. DONE. Verified implementation evidence available.
 - Subtask **TT-01.03.a** implements the deliverable.
 - Subtask **TT-01.03.b** runs tests, records evidence, and requests review.
 
@@ -64,9 +64,9 @@ Story **TT-01.S1** delivers the epic outcome. Priority P0. Upstream dependency i
 - Affected files. src/tickettriage/cli.py, src/tickettriage/inference.py, src/tickettriage/evaluate.py, tests/.
 - Acceptance. Real sample predicts, and measured comparative results reproduce.
 - Required tests. Exercise CLI and independently recompute held-out metrics.
-- Completion evidence. Pending implementation and review.
+- Completion evidence. CLI and frozen, full official test evaluation verified. See the model evaluation report. [Evidence](MODEL_EVALUATION.md).
 - GitHub checkpoint. Planned TT-01 verified commit.
-- Current status. BACKLOG.
+- Current status. DONE. Verified implementation evidence available.
 - Subtask **TT-01.04.a** implements the deliverable.
 - Subtask **TT-01.04.b** runs tests, records evidence, and requests review.
 
@@ -84,9 +84,9 @@ Story **TT-02.S1** delivers the epic outcome. Priority P1. Upstream dependency i
 - Affected files. src/tickettriage/train.py, src/tickettriage/evaluate.py.
 - Acceptance. Selection cites measured accuracy, error patterns and runtime.
 - Required tests. Rerun the selected configuration.
-- Completion evidence. Pending implementation and review.
+- Completion evidence. Class weighting and three MiniLM epoch snapshots compared on the frozen validation split. Held-out confusion matrix and error analysis documented. [Evidence](MODEL_EVALUATION.md).
 - GitHub checkpoint. Planned TT-02 verified commit.
-- Current status. BACKLOG.
+- Current status. DONE. Verified implementation evidence available.
 - Subtask **TT-02.01.a** implements the deliverable.
 - Subtask **TT-02.01.b** runs tests, records evidence, and requests review.
 
@@ -100,9 +100,9 @@ Story **TT-02.S1** delivers the epic outcome. Priority P1. Upstream dependency i
 - Affected files. src/tickettriage/evaluate.py, src/tickettriage/inference.py.
 - Acceptance. Score semantics reflect measured results.
 - Required tests. Check score bounds and compare calibration error.
-- Completion evidence. Pending implementation and review.
+- Completion evidence. Ten-bin confidence error and log loss measured on validation. Kept uncalibrated scores because no dedicated calibration split was available. [Evidence](MODEL_EVALUATION.md).
 - GitHub checkpoint. Planned TT-02 verified commit.
-- Current status. BACKLOG.
+- Current status. DONE. Verified implementation evidence available.
 - Subtask **TT-02.02.a** implements the deliverable.
 - Subtask **TT-02.02.b** runs tests, records evidence, and requests review.
 
